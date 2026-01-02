@@ -1,0 +1,74 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run linter
+      run: npm run lint
+      continue-on-error: true
+
+    - name: Build
+      run: npm run build
+
+    - name: Run tests
+      run: npm run test
+      continue-on-error: true
+
+    - name: Build Docker image
+      run: |
+        docker build -t nest-angular-devops-app/backend:latest .
+        docker tag nest-angular-devops-app/backend:latest nest-angular-devops-app/backend:${{ github.sha }}
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run linter
+      run: npm run lint
+      continue-on-error: true
+
+    - name: Build
+      run: npm run build
+
+    - name: Run tests
+      run: npm run test
+      continue-on-error: true
+
+    - name: Build Docker image
+      run: |
+        docker build -t nest-angular-devops-app/frontend:latest .
+        docker tag nest-angular-devops-app/frontend:latest nest-angular-devops-app/frontend:${{ github.sha }}
