@@ -15,10 +15,11 @@ export class AppService {
   ];
 
   getAllTodos(): Todo[] {
+    console.log('Fetching all todos');
     return this.todos;
   }
 
-  getTodoById(id: number): Todo {
+  getTodoById(id: number): Todo | undefined {
     return this.todos.find((todo) => todo.id === id);
   }
 
@@ -32,7 +33,7 @@ export class AppService {
     return newTodo;
   }
 
-  updateTodo(id: number, updates: Partial<Todo>): Todo {
+  updateTodo(id: number, updates: Partial<Todo>): Todo | undefined {
     const todo = this.todos.find((t) => t.id === id);
     if (todo) {
       Object.assign(todo, updates);

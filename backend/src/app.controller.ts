@@ -25,7 +25,7 @@ export class AppController {
   }
 
   @Get('todos/:id')
-  getTodoById(@Param('id') id: string): Todo {
+  getTodoById(@Param('id') id: string): Todo | undefined {
     return this.appService.getTodoById(parseInt(id, 10));
   }
 
@@ -38,7 +38,7 @@ export class AppController {
   updateTodo(
     @Param('id') id: string,
     @Body() updates: Partial<Todo>,
-  ): Todo {
+  ): Todo | undefined {
     return this.appService.updateTodo(parseInt(id, 10), updates);
   }
 
